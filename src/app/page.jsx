@@ -5,6 +5,7 @@ import Projects from './components/Projects'
 // import { Footer } from './components/Footer'
 import { Certificados } from './components/Certificados'
 import './styles/globals.css'
+// import YoBento from './components/YoBento'
 // import { Suspense } from 'react'
 // import Loading from './loading'
 
@@ -13,7 +14,7 @@ export default function Home ({ children }) {
     <>
       <Header />
       <main>
-
+        {/* <YoBento /> */}
         <Yo />
         <Projects />
         <Certificados />
