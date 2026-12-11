@@ -21,7 +21,7 @@ export default function Yo () {
         <div className='grid-container  profile-container'>
           <div className='profile-foto-container'>
             {isLoading && <Loader />}
-            <Image onLoad={() => setIsLoading()} placeholder='blur' loading='lazy' src={FotoYo} alt='mi-foto' />
+            <Image onLoad={() => setIsLoading(false)} placeholder='blur' loading='lazy' src={FotoYo} alt='mi-foto' />
             <p className='profile-foto-info'>22 años</p>
           </div>
           <div className='profile-main-text'>
