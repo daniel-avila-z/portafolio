@@ -1,57 +1,76 @@
-import React from 'react'
+/* eslint-disable react/jsx-no-comment-textnodes */
+import Image from 'next/image'
+import { HiOutlineArrowTopRightOnSquare } from 'react-icons/hi2'
 import '../styles/Certificados.css'
-// import gifDeveloper from '../assets/gifs/developer.webp'
 import frontenddev from '../../../public/assets/certificados/webp/frontenddev.webp'
 import ManejoState from '../../../public/assets/certificados/webp/reactmanejoproestado.webp'
 import PatronesReact from '../../../public/assets/certificados/webp/reactpatrorendercompo.webp'
 import ReactPractico from '../../../public/assets/certificados/webp/reactpractico.webp'
-import Image from 'next/image'
+
+const CERTIFICATES = [
+  {
+    title: 'Curso de Frontend Developer',
+    image: frontenddev,
+    alt: 'Certificado del Curso de Frontend Developer'
+  },
+  {
+    title: 'React.js: Manejo Profesional del Estado',
+    image: ManejoState,
+    alt: 'Certificado de React.js: Manejo Profesional del Estado'
+  },
+  {
+    title: 'React.js: Patrones de Render y Composición',
+    image: PatronesReact,
+    alt: 'Certificado de React.js: Patrones de Render y Composición'
+  },
+  {
+    title: 'Curso Práctico de React.js',
+    image: ReactPractico,
+    alt: 'Certificado del Curso Práctico de React.js'
+  }
+]
+
 export function Certificados () {
   return (
-    <>
-      <section id='certificados' className='profile-main-certificados'>
-        <div className='grid-container'>
-          <div>
-            {/* Cambiar el gif */}
-            <h2>🎓Certificados📜</h2>
-          </div>
-          <div className='certificados-main-container'>
-            <article className='certificados-container'>
-              {/* <!-- TODO:agregar una imagen --> */}
-              <div className='certificado-foto'>
-                <Image placeholder='blur' loading='lazy' className='' src={frontenddev} alt='asincronismo js' />
+    <section id='certificados' className='certs-section' aria-labelledby='certs-title'>
+      <div className='certs-inner'>
+        <header className='certs-header'>
+          <p className='certs-eyebrow'>// Formación</p>
+          <h2 id='certs-title' className='certs-title'>Certificados</h2>
+          <p className='certs-subtitle'>
+            Algunos de los cursos completados en desarrollo frontend y React.
+          </p>
+        </header>
 
+        <div className='certs-grid'>
+          {CERTIFICATES.map((cert) => (
+            <article key={cert.title} className='cert-card'>
+              <div className='cert-card-media'>
+                <Image
+                  placeholder='blur'
+                  loading='lazy'
+                  src={cert.image}
+                  alt={cert.alt}
+                  sizes='(max-width: 768px) 100vw, 50vw'
+                />
               </div>
-              {/* <h4 className='certificados-titulo'>Curso de Fronted Developer</h4> */}
+              <p className='cert-card-title'>{cert.title}</p>
             </article>
-            <article className='certificados-container'>
-              {/* <!-- TODO:agregar una imagen --> */}
-              <div className='certificado-foto'>
-                <Image placeholder='blur' loading='lazy' className='' src={ManejoState} alt='Manejo Profesional del estado' />
-
-              </div>
-              {/* <h4 className='certificados-titulo'>Curso de React.JS: Manejo Profesional del estado</h4> */}
-            </article>
-            <article className='certificados-container'>
-              {/* <!-- TODO:agregar una imagen --> */}
-              <div className='certificado-foto'>
-                <Image placeholder='blur' loading='lazy' className='' src={PatronesReact} alt='Patrones React' />
-              </div>
-              {/* <h4 className='certificados-titulo'>Curso de React.JS: Patrones de render y componsición</h4> */}
-            </article>
-            <article className='certificados-container'>
-              {/* <!-- TODO:agregar una imagen --> */}
-              <div className='certificado-foto'>
-                <Image placeholder='blur' loading='lazy' className='' src={ReactPractico} alt='React Practico' />
-              </div>
-              {/* <h4 className='certificados-titulo'>Curso Práctico de React.JS</h4> */}
-            </article>
-          </div>
-          <div className='certificados-container-link'>
-            <a className='certificados-link' href='https://platzi.com/p/daniel.avila/' target='_blank' alt='Mis certificados en Platzi' rel='noreferrer'>Ver todos mis certificados↗</a>
-          </div>
+          ))}
         </div>
-      </section>
-    </>
+
+        <div className='certs-footer'>
+          <a
+            className='certs-all-link'
+            href='https://platzi.com/p/daniel.avila/'
+            target='_blank'
+            rel='noreferrer'
+          >
+            Ver todos mis certificados
+            <HiOutlineArrowTopRightOnSquare aria-hidden='true' />
+          </a>
+        </div>
+      </div>
+    </section>
   )
 }

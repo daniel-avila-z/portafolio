@@ -1,110 +1,162 @@
-.profile-main-certificados h2{
-    margin-bottom: 1%;
-    margin-top: 0px;
-    border-bottom: 1px solid rgb(0 0 0);
+/* =========================================================
+   SECCIÓN CERTIFICADOS
+   ========================================================= */
+.certs-section {
+    --cert-bg: #00334c;
+    --cert-card: #00293e;
+    --cert-text: #f1f5f9;
+    --cert-muted: #b6c6d6;
+    --cert-accent: #22d3ee;
+    --cert-border: rgb(255 255 255 / 12%);
 
-    text-align: center;
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0px;
-    background: linear-gradient(0deg, rgb(39 39 39) 0%, rgb(39 39 39) 100%);
-    color: #ffffff;
-    font-size: 2rem;
-    padding: 10px 0px 10px 0px;
+    font-family: var(--font-inter), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem;
+    background: var(--cert-bg);
+    color: var(--cert-text);
+    padding: 4.5em 1.5em 5em;
+    border-top: 1px solid rgb(255 255 255 / 6%);
 }
-.profile-main-certificados .grid-container div h2 span .profile-main-gif {
-    width: 90px;
-    height: 90px;
-}
-.certificados-main-container{
-    padding: 0% 2% 1%;
-    display: flex;
-    /* grid-template-columns: 1fr 1fr; */
-    flex-wrap: wrap;
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: space-around;
 
+.certs-inner {
+    max-width: 72em;
+    margin: 0 auto;
 }
-.certificados-container{
-    background-color: rgb(0 51 76);
+
+.certs-header {
+    margin-bottom: 2.5em;
+}
+
+.certs-eyebrow {
+    font-family: var(--font-mono), ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 0.95em;
+    color: var(--cert-accent);
+    margin: 0 0 0.5em;
+}
+
+.certs-title {
+    font-size: clamp(1.85em, 3.5vw, 2.5em);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--cert-text);
+    margin: 0 0 0.35em;
+}
+
+.certs-subtitle {
+    font-size: 1.05em;
+    line-height: 1.6;
+    color: var(--cert-muted);
+    margin: 0;
+    max-width: 42em;
+}
+
+.certs-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75em;
+}
+
+.cert-card {
+    background: var(--cert-card);
+    border: 1px solid var(--cert-border);
+    border-radius: 1em;
+    overflow: hidden;
     display: flex;
-    padding: 0.5% 0.5%;
-    margin: 1% 1%;
-    text-align: center;
-    color: white;
-    border-radius: 15px;
-    justify-content: space-evenly;
-    width: 35%;
-    flex-wrap: nowrap;
     flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cert-card:hover {
+    transform: translateY(-4px);
+    border-color: rgb(34 211 238 / 45%);
+    box-shadow: 0 20px 40px -15px rgb(0 0 0 / 50%);
+}
+
+.cert-card-media {
+    width: 100%;
+    overflow: hidden;
+    border-bottom: 1px solid var(--cert-border);
+}
+
+.cert-card-media img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.cert-card-title {
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--cert-text);
+    padding: 1em 1.25em;
+    margin: 0;
+}
+
+.certs-footer {
+    display: flex;
+    justify-content: center;
+    margin-top: 2.5em;
+}
+
+.certs-all-link {
+    display: inline-flex;
     align-items: center;
-}
-.certificado-foto{
-    width: 100%;
-}
-
-.certificado-foto img{
-    width: 100%;
-    /* width: 320px; */
-    height: 100%;
-    object-fit: cover;
-    border-radius: 10px;
-}
-.certificados-titulo{
-    font-size: 128%;
-    font-weight: bold;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 0.8em 1.5em;
+    border-radius: 0.6em;
+    font-size: 1em;
+    font-weight: 600;
+    color: var(--cert-accent);
+    background: rgb(34 211 238 / 8%);
+    border: 1px solid rgb(34 211 238 / 35%);
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
 }
 
-.certificados-container-link{
-    text-align: center;
-    background: yellowgreen;
+.certs-all-link svg {
+    width: 1.15em;
+    height: 1.15em;
 }
 
-.certificados-link {
-    font-size: 21px;
-    text-decoration: underline;
+.certs-all-link:hover {
+    background: rgb(34 211 238 / 15%);
+    border-color: var(--cert-accent);
+    transform: translateY(-2px);
 }
 
-@media (max-width:900px) {
+.certs-section a:focus-visible {
+    outline: 2px solid var(--cert-accent);
+    outline-offset: 3px;
 }
-@media (max-width:750px) {
-    .certificados-container {
-        background-color: rgb(0 51 76);
-        display: flex;
-        padding: 0.5% 0.5%;
-        margin: 1% 1%;
-        text-align: center;
-        color: white;
-        border-radius: 15px;
-        justify-content: space-evenly;
-        width: 47%;
-        flex-wrap: nowrap;
-        flex-direction: column;
-        align-items: center;
+
+@media (prefers-reduced-motion: reduce) {
+    .cert-card,
+    .certs-all-link {
+        transition: none;
+    }
+    .cert-card:hover,
+    .certs-all-link:hover {
+        transform: none;
     }
 }
-@media (max-width:431px) {
-    .certificados-container {
-        background-color: rgb(0 51 76);
-        display: flex;
-        padding: 0.5% 0.5%;
-        margin: 1% 1%;
-        text-align: center;
-        color: white;
-        border-radius: 15px;
-        justify-content: space-evenly;
-        width: 47%;
-        flex-wrap: nowrap;
-        flex-direction: column;
-        align-items: center;
+
+@media (max-width: 768px) {
+    .certs-section {
+        padding: 3.5em 1.25em 4em;
+    }
+    .certs-grid {
+        grid-template-columns: 1fr;
     }
 }
-@media (max-width: 321px) {
-    .profile-main-certificados h2 {
+
+@media (min-width: 2560px) {
+    .certs-section {
         font-size: 1.5rem;
+    }
+}
+
+@media (min-width: 3840px) {
+    .certs-section {
+        font-size: 2.25rem;
     }
 }
