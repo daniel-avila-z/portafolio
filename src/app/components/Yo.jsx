@@ -13,6 +13,7 @@ const CV_URL = '/curriculum/Curriculum-Daniel-Avila-00.pdf'
 export default function Yo () {
   const [isLoading, setIsLoading] = useState(true)
   const imgRef = useRef(null)
+  const frameRef = useRef(null)
 
   useEffect(() => {
     // Si la imagen ya estaba en caché, onLoad puede dispararse antes de hidratar
@@ -20,6 +21,34 @@ export default function Yo () {
       setIsLoading(false)
     }
   }, [])
+
+  const handlePointerMove = (e) => {
+    const el = frameRef.current
+    if (!el) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const rect = el.getBoundingClientRect()
+    const px = (e.clientX - rect.left) / rect.width
+    const py = (e.clientY - rect.top) / rect.height
+
+    const maxTilt = 10
+    const rotateY = (px - 0.5) * (maxTilt * 2)
+    const rotateX = (0.5 - py) * (maxTilt * 2)
+
+    el.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`)
+    el.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`)
+    el.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`)
+    el.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`)
+    el.style.setProperty('--go', '1')
+  }
+
+  const handlePointerLeave = () => {
+    const el = frameRef.current
+    if (!el) return
+    el.style.setProperty('--rx', '0deg')
+    el.style.setProperty('--ry', '0deg')
+    el.style.setProperty('--go', '0')
+  }
 
   return (
     <section id='inicio' className='hero' aria-labelledby='hero-title'>
@@ -57,7 +86,13 @@ export default function Yo () {
         </div>
 
         <div className='hero-photo'>
-          <div className='hero-photo-frame'>
+          <div
+            ref={frameRef}
+            className='hero-photo-frame'
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}
+            onPointerCancel={handlePointerLeave}
+          >
             {isLoading && <Loader />}
             <Image
               ref={imgRef}

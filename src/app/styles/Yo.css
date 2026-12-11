@@ -181,18 +181,45 @@
 .hero-photo {
     display: flex;
     justify-content: center;
+    perspective: 1000px;
 }
 
 .hero-photo-frame {
+    --rx: 0deg;
+    --ry: 0deg;
+    --gx: 50%;
+    --gy: 50%;
+    --go: 0;
+
     position: relative;
     width: 100%;
     max-width: 22em;
     border-radius: 1.25em;
     overflow: hidden;
+    touch-action: pan-y;
+    transform-style: preserve-3d;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.18s ease-out, box-shadow 0.25s ease-out;
+    will-change: transform;
     box-shadow:
         0 0 0 1px rgb(34 211 238 / 35%),
         0 0 0 8px rgb(34 211 238 / 8%),
         0 25px 50px -12px rgb(0 0 0 / 55%);
+}
+
+.hero-photo-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--go);
+    transition: opacity 0.25s ease;
+    background: radial-gradient(
+        circle at var(--gx) var(--gy),
+        rgb(255 255 255 / 22%) 0%,
+        rgb(34 211 238 / 10%) 35%,
+        transparent 70%
+    );
 }
 
 .hero-photo-frame img {
@@ -210,8 +237,13 @@
 @media (prefers-reduced-motion: reduce) {
     .btn,
     .social-link,
+    .hero-photo-frame,
+    .hero-photo-frame::after,
     .hero-photo-frame img {
         transition: none;
+    }
+    .hero-photo-frame {
+        transform: none;
     }
     .btn:hover,
     .social-link:hover {
