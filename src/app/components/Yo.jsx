@@ -14,13 +14,88 @@ export default function Yo () {
   const [isLoading, setIsLoading] = useState(true)
   const imgRef = useRef(null)
   const frameRef = useRef(null)
+  const gyroActiveRef = useRef(false)
+
+  const applyTilt = (px, py) => {
+    const el = frameRef.current
+    if (!el) return
+    const clampedX = Math.max(0, Math.min(1, px))
+    const clampedY = Math.max(0, Math.min(1, py))
+    const maxTilt = 12
+    const rotateY = (clampedX - 0.5) * (maxTilt * 2)
+    const rotateX = (0.5 - clampedY) * (maxTilt * 2)
+
+    el.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`)
+    el.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`)
+    el.style.setProperty('--gx', `${(clampedX * 100).toFixed(1)}%`)
+    el.style.setProperty('--gy', `${(clampedY * 100).toFixed(1)}%`)
+    el.style.setProperty('--go', '1')
+  }
 
   useEffect(() => {
     // Si la imagen ya estaba en caché, onLoad puede dispararse antes de hidratar
     if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
       setIsLoading(false)
     }
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    let baseBeta = null
+    let baseGamma = null
+
+    const handleOrientation = (e) => {
+      if (e.beta == null || e.gamma == null) return
+      if (baseBeta === null) {
+        baseBeta = e.beta
+        baseGamma = e.gamma
+      }
+      const dGamma = Math.max(-25, Math.min(25, e.gamma - baseGamma))
+      const dBeta = Math.max(-25, Math.min(25, e.beta - baseBeta))
+      const px = 0.5 + dGamma / 50
+      const py = 0.5 + dBeta / 50
+      applyTilt(px, py)
+    }
+
+    const startGyro = () => {
+      if (gyroActiveRef.current) return
+      gyroActiveRef.current = true
+      window.addEventListener('deviceorientation', handleOrientation)
+    }
+
+    if (typeof window.DeviceOrientationEvent !== 'undefined' &&
+        typeof window.DeviceOrientationEvent.requestPermission !== 'function') {
+      startGyro()
+    }
+
+    return () => {
+      window.removeEventListener('deviceorientation', handleOrientation)
+    }
   }, [])
+
+  const requestGyroOnGesture = async () => {
+    if (gyroActiveRef.current) return
+    if (typeof window.DeviceOrientationEvent !== 'undefined' &&
+        typeof window.DeviceOrientationEvent.requestPermission === 'function') {
+      try {
+        const res = await window.DeviceOrientationEvent.requestPermission()
+        if (res === 'granted') {
+          let baseBeta = null
+          let baseGamma = null
+          gyroActiveRef.current = true
+          window.addEventListener('deviceorientation', (e) => {
+            if (e.beta == null || e.gamma == null) return
+            if (baseBeta === null) {
+              baseBeta = e.beta
+              baseGamma = e.gamma
+            }
+            const dGamma = Math.max(-25, Math.min(25, e.gamma - baseGamma))
+            const dBeta = Math.max(-25, Math.min(25, e.beta - baseBeta))
+            applyTilt(0.5 + dGamma / 50, 0.5 + dBeta / 50)
+          })
+        }
+      } catch (_) {}
+    }
+  }
 
   const handlePointerMove = (e) => {
     const el = frameRef.current
@@ -30,21 +105,12 @@ export default function Yo () {
     const rect = el.getBoundingClientRect()
     const px = (e.clientX - rect.left) / rect.width
     const py = (e.clientY - rect.top) / rect.height
-
-    const maxTilt = 10
-    const rotateY = (px - 0.5) * (maxTilt * 2)
-    const rotateX = (0.5 - py) * (maxTilt * 2)
-
-    el.style.setProperty('--rx', `${rotateX.toFixed(2)}deg`)
-    el.style.setProperty('--ry', `${rotateY.toFixed(2)}deg`)
-    el.style.setProperty('--gx', `${(px * 100).toFixed(1)}%`)
-    el.style.setProperty('--gy', `${(py * 100).toFixed(1)}%`)
-    el.style.setProperty('--go', '1')
+    applyTilt(px, py)
   }
 
   const handlePointerLeave = () => {
     const el = frameRef.current
-    if (!el) return
+    if (!el || gyroActiveRef.current) return
     el.style.setProperty('--rx', '0deg')
     el.style.setProperty('--ry', '0deg')
     el.style.setProperty('--go', '0')
@@ -89,6 +155,7 @@ export default function Yo () {
           <div
             ref={frameRef}
             className='hero-photo-frame'
+            onPointerDown={requestGyroOnGesture}
             onPointerMove={handlePointerMove}
             onPointerLeave={handlePointerLeave}
             onPointerCancel={handlePointerLeave}
