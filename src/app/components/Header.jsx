@@ -8,7 +8,7 @@ export function Header () {
       <nav className='site-nav' aria-label='Principal'>
         <a href='#inicio' className='nav-brand' aria-label='Daniel Avila, ir al inicio'>
           <span className='nav-brand-bracket' aria-hidden='true'>&lt;</span>
-          <span className='nav-brand-full'>DanielAvila</span>
+          <span className='nav-brand-full'>Daniel-Avila</span>
           <span className='nav-brand-short'>DA</span>
           <span className='nav-brand-bracket' aria-hidden='true'>/&gt;</span>
         </a>
