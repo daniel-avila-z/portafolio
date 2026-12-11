@@ -1,111 +1,280 @@
-.profile-main-name{
-    background: rgb(0 51 76);
-    text-align: center;
-    padding: 20px;
+/* =========================================================
+   HERO (sección "Sobre mí")
+   ========================================================= */
+.hero {
+    --hero-bg: #00334c;
+    --hero-text: #f1f5f9;
+    --hero-muted: #b6c6d6;
+    --hero-accent: #22d3ee;
+    --hero-accent-hover: #67e8f9;
+    --hero-border: rgb(255 255 255 / 14%);
+
+    font-family: var(--font-inter), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem;
+    background: var(--hero-bg);
+    color: var(--hero-text);
+    padding: 4.5em 1.5em 5em;
 }
-.profile-main-name h1{
-    color: rgb(255 255 255);
+
+.hero-inner {
+    max-width: 72em;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 4em;
+}
+
+.hero-greeting {
+    font-family: var(--font-mono), ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 1em;
+    color: var(--hero-accent);
+    letter-spacing: 0.02em;
+    margin: 0 0 0.75em;
+}
+
+.hero-name {
+    font-size: clamp(2.5em, 6vw, 4em);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--hero-text);
     margin: 0;
-    font-size: 45px;
-}
-.profile-main-name span{
-    text-shadow: 3px 1px 0px rgb(3 165 255);
-    font-size: 3rem;
-    color: rgb(255 255 255);
-}
-.profile-main-container{
-    padding: 30px 30px;
-    background: linear-gradient(0deg, rgb(0 51 76) 0%, rgb(0 51 76) 100%);
-    margin-bottom: 0px;
 }
 
-.profile-foto-container{
-    /* margin-right: 30px; */
-    width: 100%;
+.hero-role {
+    font-size: clamp(1.15em, 2.2vw, 1.5em);
+    font-weight: 600;
+    color: var(--hero-accent);
+    margin: 0.5em 0 1.25em;
+}
+
+.hero-bio {
+    font-size: 1.125em;
+    line-height: 1.7;
+    color: var(--hero-muted);
+    max-width: 36em;
+    margin: 0 0 1em;
+}
+
+.hero-bio strong {
+    color: var(--hero-text);
+    font-weight: 600;
+}
+
+/* Chips de tecnologías */
+.hero-stack {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    padding: 0;
+    margin: 1.5em 0 2em;
+}
+
+.hero-chip {
+    font-family: var(--font-mono), ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 0.85em;
+    color: #cffafe;
+    background: rgb(34 211 238 / 8%);
+    border: 1px solid rgb(34 211 238 / 35%);
+    border-radius: 999px;
+    padding: 0.35em 0.85em;
+}
+
+/* Botones */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75em;
+    margin-bottom: 2em;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5em;
+    padding: 0.8em 1.4em;
+    border-radius: 0.6em;
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.2;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.btn svg {
+    width: 1.2em;
+    height: 1.2em;
+}
+
+.btn-primary {
+    background: var(--hero-accent);
+    color: #00243a;
+}
+
+.btn-primary:hover {
+    background: var(--hero-accent-hover);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: rgb(255 255 255 / 4%);
+    border-color: var(--hero-border);
+    color: var(--hero-text);
+}
+
+.btn-secondary:hover {
+    border-color: var(--hero-accent);
+    color: var(--hero-accent);
+    transform: translateY(-2px);
+}
+
+/* Redes sociales */
+.social-links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em;
+    padding: 0;
+    margin: 0;
+}
+
+.social-link {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75em;
+    height: 2.75em;
+    padding: 0;
+    font: inherit;
+    color: var(--hero-muted);
+    background: transparent;
+    border: 1px solid var(--hero-border);
+    border-radius: 0.6em;
+    cursor: pointer;
+    transition: transform 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.social-link svg {
+    width: 1.25em;
+    height: 1.25em;
+}
+
+.social-link:hover {
+    color: var(--hero-accent);
+    border-color: var(--hero-accent);
+    transform: translateY(-2px);
+}
+
+.hero a:focus-visible,
+.hero button:focus-visible {
+    outline: 2px solid var(--hero-accent);
+    outline-offset: 3px;
+}
+
+/* Foto */
+.hero-photo {
+    display: flex;
+    justify-content: center;
+}
+
+.hero-photo-frame {
     position: relative;
-}
-.profile-foto-info{
-    text-align: center;
-    color: #fff;
-    font-weight: bold;
-    padding: 10px 0px 5px 0px;
-    margin: -10px 0px 0px 0px;
-    background: #00334c;
-    border-radius: 0px 0px 10px 10px;
+    width: 100%;
+    max-width: 22em;
+    border-radius: 1.25em;
+    overflow: hidden;
+    box-shadow:
+        0 0 0 1px rgb(34 211 238 / 35%),
+        0 0 0 8px rgb(34 211 238 / 8%),
+        0 25px 50px -12px rgb(0 0 0 / 55%);
 }
 
-.profile-main-container img{
+.hero-photo-frame img {
+    display: block;
     width: 100%;
     height: auto;
-    object-fit: cover;
-    border-radius: 10px;
-    /* width: 100%;
-    height: auto;
-    object-fit: cover;
-    margin-right: 30px;
-    border-radius: 10px; */
+    transition: opacity 0.4s ease;
 }
-.profile-foto-loading{
+
+/* Oculta la foto mientras carga para que no asome detrás del loader */
+.profile-foto-loading {
     opacity: 0;
 }
-.profile-main-container .profile-container{
-    display: grid;
-    grid-template-columns: 0.9fr 2fr;
-    justify-items: center;
-    /* display: flex;
-    flex-wrap: nowrap;
-    flex-direction: row; */
+
+@media (prefers-reduced-motion: reduce) {
+    .btn,
+    .social-link,
+    .hero-photo-frame img {
+        transition: none;
+    }
+    .btn:hover,
+    .social-link:hover {
+        transform: none;
+    }
 }
-.profile-main-text {
-    border-radius: 10px;
-    background-color: #00334C;
-    color: rgb(255 255 255);
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    justify-content: space-evenly;
-    padding: 0px 15px 0px 10px;
-    margin: 0px 0px 0px 10px;
-    /* color: rgb(255, 255, 255);
-    display: flex;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    justify-content: space-evenly; */
+
+/* Tablet y móvil: una sola columna, foto arriba */
+@media (max-width: 900px) {
+    .hero {
+        padding: 3em 1.25em 3.5em;
+    }
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 2.5em;
+        text-align: center;
+    }
+    .hero-photo {
+        order: -1;
+    }
+    .hero-photo-frame {
+        max-width: 16em;
+    }
+    .hero-bio {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .hero-stack,
+    .hero-actions,
+    .social-links {
+        justify-content: center;
+    }
 }
-.resaltado{
-    text-shadow: 2px 1px 0px rgb(3 165 255);
-    color: rgb(255 255 255);
+
+@media (max-width: 480px) {
+    .hero-bio {
+        font-size: 1em;
+    }
+    .hero-actions .btn {
+        flex: 1 1 100%;
+    }
+    .hero-photo-frame {
+        max-width: 13em;
+    }
 }
-.yo-h2{
-    font-size: 28px;
-    /* text-wrap-style: balance; */
-    text-align: justify;
+
+/* Pantallas muy grandes: escala todo el hero proporcionalmente */
+@media (min-width: 2560px) {
+    .hero {
+        font-size: 1.5rem;
+    }
 }
-.yo-h3{
-    font-size: 20px;
+
+@media (min-width: 3840px) {
+    .hero {
+        font-size: 2.25rem;
+    }
 }
-/* .profile-main-projects{
-    padding: 0 50px 40px;
-} */
+
+/* =========================================================
+   Reglas heredadas de otras secciones (Proyectos / Certificados)
+   ========================================================= */
 @media (max-width: 321px) {
-    .profile-main-name h1 {
-        color: rgb(255 255 255);
-        margin: 0;
-        font-size: 25px;
-    }
-    .profile-main-name span {
-        font-size: 2rem;
-    }
-    .profile-main-container img {
-        width: 80%;
-        height: auto;
-        object-fit: cover;
-        margin: 0px;
-        border-radius: 5px;
-    }
-    .yo-h2 {
-        font-size: 18px;
-    }
     .profile-main-projects h2 {
         font-size: 1.5rem;
     }
@@ -131,174 +300,17 @@
     .profile-main-certificados h2 {
         font-size: 1.5rem;
     }
-    header .header-icon-container .icons .icon {
-        width: 25px;
-        height: 25px;
-    }
 }
 
-/* Cuando la pantalla sea más chica que 768px aplica estos estilos */
-@media (max-width: 769px) {
-    .profile-main-container .profile-container {
-        display: flex;
-        /* grid-template-columns: 0.9fr 2fr; */
-        justify-items: center;
-        flex-direction: column;
-        flex-wrap: nowrap;
-        align-items: center;
-    }
-    .profile-foto-container {
-        /* margin-right: 30px; */
-        width: 100%;
-        text-align: center;
-    }
-
-}
-
-@media (min-width: 3840px) {
-    body {
-        font-family: 'Roboto Mono', monospace;
-        margin: 0;
-        padding: 0;
-        background-color: rgb(43 86 137);
-        /* font-size: 2em; */
-    }
-    header {
-        width: 100%;
-        height: 50px;
-        display: grid;
-        grid-template-rows: 1fr 1fr;
-    }
-    main {
-        margin-top: 50px;
-    }
-    .profile-main-name {
-        background: #00334c;
-        text-align: center;
-        padding: 40px;
-    }
-    .profile-main-name h1 {
-        color: rgb(255 255 255);
-        margin: 0;
-        font-size: 80px;
-    }
-    .profile-main-name span {
-        text-shadow: 3px 1px 0px rgb(3 165 255);
-        font-size: 80px;
-        color: rgb(255 255 255);
-    }
-    .profile-main-container {
-        padding: 30px 30px;
-        background: linear-gradient(0deg, rgb(0 51 76) 0%, rgb(0 51 76) 100%);
-        margin-bottom: 0px;
-    }
-    .profile-main-container .profile-container {
-        display: grid;
-        grid-template-columns: 1fr 2fr;
-        justify-items: center;
-    }
-    .profile-foto-container {
-        /* margin-right: 30px; */
-        width: 100%;
-    }
-    .profile-foto-info {
-        text-align: center;
-        color: rgb(0 255 255 / 65%);
-        padding: 0;
-        margin: 0;
-        font-size: 45px;
-    }
-    .profile-main-text {
-        color: rgb(255, 255, 255);
-        display: flex;
-        flex-direction: column;
-        flex-wrap: nowrap;
-        justify-content: space-evenly;
-        padding: 0px 0px 0px 30px;
-    }
-    .yo-h2 {
-        font-size: 75px;
-    }
-
-}
-
-@media (max-width:900px) {
-    /* Perfil */
-    .projects-main-container{
+@media (max-width: 900px) {
+    .projects-main-container {
         grid-template-columns: 1fr 1fr;
         grid-template-rows: 2fr;
     }
-    /* .profile-main-container .profile-container{
-        display: block;
-    } */
-    .profile-main-name {
-        background: rgb(0 51 76);
-        text-align: center;
-        padding: 20px;
-    }
-    .profile-main-name h1 {
-        color: rgb(255 255 255);
-        margin: 0;
-        display: grid;
-    }
-    .profile-main-container {
-        display: grid;
-        justify-items: center;
-    }
 }
-@media (max-width:600px) {
-    /* Perfil */
+
+@media (max-width: 600px) {
     .projects-main-container {
         grid-template-columns: 1fr;
     }
-}
-/* @media (max-width:617px) {
-    .profile-main-name {
-        background: rgb(0 51 76);
-        text-align: center;
-        padding: 20px;
-    }
-    .profile-main-name h1 {
-        color: rgb(255 255 255);
-        margin: 0;
-        display: grid;
-    }
-    .profile-main-container {
-        display: grid;
-        padding: 10px 10px;
-        background: linear-gradient(0deg, rgb(0 51 76) 0%, rgb(0 51 76) 100%);
-        margin-bottom: 0px;
-        justify-items: center;
-    }
-} */
-@media (max-width:425px) {
-    .profile-main-container img {
-        width: 65%;
-        height: auto;
-        object-fit: cover;
-        margin: 0px;
-        border-radius: 10px;
-    }
-    /* .profile-main-foto-container{
-        display: flex;
-        flex-direction: row;
-        justify-content: space-around;
-    } */
-    .profile-main-container .profile-container {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-around;
-    }
-    
-    
-    
-}
-@media (max-width:431px) {
-    .profile-main-container .profile-container {
-        display: flex;
-        flex-wrap: wrap;
-        flex-direction: column;
-        align-items: center;
-    }
-    
 }

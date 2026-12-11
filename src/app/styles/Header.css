@@ -1,6 +1,136 @@
-.curriculum{
-    object-fit: contain;
+/* =========================================================
+   Barra de navegación
+   ========================================================= */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    font-family: var(--font-inter), system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    font-size: 1rem;
+    background: rgb(0 51 76 / 88%);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgb(255 255 255 / 8%);
 }
+
+.site-nav {
+    max-width: 72em;
+    height: 4em;
+    margin: 0 auto;
+    padding: 0 1.5em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-brand {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    font-family: var(--font-mono), ui-monospace, 'Cascadia Code', Consolas, monospace;
+    font-size: 1.1em;
+    font-weight: 700;
+    color: #f1f5f9;
+}
+
+.nav-brand-bracket {
+    color: #22d3ee;
+}
+
+.nav-brand-short {
+    display: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1.75em;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    display: inline-block;
+    font-size: 0.95em;
+    font-weight: 500;
+    color: #b6c6d6;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.nav-links a:hover {
+    color: #22d3ee;
+}
+
+.nav-links .nav-cv {
+    color: #22d3ee;
+    border: 1px solid rgb(34 211 238 / 50%);
+    border-radius: 0.5em;
+    padding: 0.45em 1em;
+}
+
+.nav-links .nav-cv:hover {
+    background: rgb(34 211 238 / 10%);
+}
+
+.site-header a:focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 3px;
+    border-radius: 0.3em;
+}
+
+@media (max-width: 480px) {
+    .site-nav {
+        padding: 0 1em;
+        gap: 0.75em;
+    }
+    .nav-brand-full {
+        display: none;
+    }
+    .nav-brand-short {
+        display: inline;
+    }
+    .nav-links {
+        gap: 0.9em;
+    }
+    .nav-links a {
+        font-size: 0.9em;
+    }
+    .nav-links .nav-cv {
+        padding: 0.4em 0.75em;
+    }
+}
+
+@media (max-width: 360px) {
+    .site-nav {
+        padding: 0 0.75em;
+    }
+    .nav-brand {
+        font-size: 1em;
+    }
+    .nav-links {
+        gap: 0.65em;
+    }
+    .nav-links a {
+        font-size: 0.85em;
+    }
+}
+
+@media (min-width: 2560px) {
+    .site-header {
+        font-size: 1.5rem;
+    }
+}
+
+@media (min-width: 3840px) {
+    .site-header {
+        font-size: 2.25rem;
+    }
+}
+
+/* =========================================================
+   Modal del correo
+   ========================================================= */
 .modal {
     font-family: 'Mitr', sans-serif;
     position: fixed;
@@ -22,24 +152,21 @@
     width: 60%;
     height: 50%;
     background-color: rgb(0 64 95);
-    /* flex-direction: column; */
-    /* flex-wrap: nowrap; */
     align-items: center;
     justify-content: space-around;
     border-radius: 10px;
     color: white;
     justify-items: center;
 }
-.close-container{
-    width: 100%;
-    height: auto;
-    text-align: center;
-}
 .close{
     cursor: pointer;
-}  
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+    text-decoration: underline;
+}
 .titulo-correo{
-    /* margin: 0px; */
     text-align: center;
 }
 .correo{
@@ -69,10 +196,7 @@
     padding: 10px;
 }
 
-
-
-
-
+/* Comentario de la sección Proyectos */
 .comentario-container{
     display: flex;
     flex-direction: row;
@@ -85,83 +209,10 @@
     color: #dce8f5;
     place-self: center;
 }
-header{
-    width: 100%;
-    height: 50px;
-    /* display: grid;
-    grid-template-rows: 1fr 1fr; */
-}
-header .header-icon-container{
-    position: fixed;
-    justify-content: space-evenly;
-    width: 100%;
-    height: 50px;
-    display: flex;
-    align-items: center;
-    background-color: rgb(0 51 76);
-}
-header .header-icon-container .icons{
-    width: 500px;
-    height: auto;
-    display: flex;
-    justify-items: flex-end;
-    align-items: center;
-    justify-content: space-between;
-    justify-self: end;
-}
-header .header-icon-container .icons .icon{
-    width: 40px;
-    height: 40px;
-}
-nav{
-    margin-top: 50px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    height: 90px;
-    background-color: rgb(39, 39, 39);
-}
-nav .nav-logo-container{
-    margin-left: 50px;
-}
-nav .profile-link-right {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    margin-right: 50px;
-}
-nav .profile-link-left {
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-    margin-left: 50px;
-    gap: 20px;
-}
 
-nav .nav-logo-container img{
-    width: 200px;
-    margin-top: 0px;
-}
-nav .profile-link-left a, .profile-link-right a{
-    color: rgb(255, 255, 255);
-    border-bottom: 1px solid rgb(255, 255, 255);
-}
-
-@media (max-width:900px) {
-
-}
 @media (max-width:750px) {
-    .close-container {
-        display: flex;
-        width: 100%;
-        height: auto;
-        text-align: center;
-        justify-content: center;
-        padding-bottom: 5%;
-    }
-    
     .modalContent {
         display: flex;
-        /* grid-template-rows: 1fr .1fr; */
         position: absolute;
         z-index: 1001;
         left: 50%;
@@ -176,7 +227,7 @@ nav .profile-link-left a, .profile-link-right a{
         align-items: center;
         justify-content: space-between;
     }
-    
+
     .correo {
         font-size: 120%;
         margin: 0px;
@@ -193,7 +244,6 @@ nav .profile-link-left a, .profile-link-right a{
         padding: 8px;
         margin: 0px;
         text-shadow: 1px 1px 0px #03a5ff;
-    
     }
 
     .close-container {
@@ -205,102 +255,9 @@ nav .profile-link-left a, .profile-link-right a{
         padding-bottom: 5%;
         padding: 10px;
     }
-
-    
-}
-@media (max-width:617px) {
-    header {
-        width: 100%;
-        /* height: 50px; */
-        display: grid;
-        grid-template-rows: 1fr 1fr;
-    }
-}
-@media (max-width:428px) {
-    header .header-icon-container{
-        height: 50px;
-        background-color: rgb(0 51 76);
-        position: fixed;
-    }
-    header .header-icon-container .icons{
-        margin: 0;
-        width: 100%;
-        height: auto;
-        justify-items: center;
-        align-items: center;
-        justify-content: space-around;
-        /* justify-self: end; */
-        /* margin-right: 50px; */
-    }
-    nav {
-        padding-top: 0;
-        width: auto;
-        display: flex;
-        background-color: rgb(39, 39, 39);
-        justify-content: space-around;
-        flex-direction: row;
-        height: 38px;
-    }
-    nav .profile-link-left a, .profile-link-right a {
-        color: rgb(255, 255, 255);
-        font-size: 0.9rem;
-        border-bottom: 1px solid rgb(255, 255, 255);
-    }
-    nav .profile-link-left {
-        display: flex;
-        align-items: center;
-        justify-content: flex-start;
-        margin-left: 10px;
-        gap: 20px;
-    }
-    nav .profile-link-right {
-        display: flex;
-        align-items: center;
-        justify-content: flex-end;
-        margin-right: 10px;
-    }
-    .profile-main-name {
-        text-align: center;
-        padding: 20px;
-    }
 }
 
 @media (min-width:3840px) {
-    header {
-        width: 100%;
-        height: 140px;
-        display: grid;
-        grid-template-rows: 1fr 1fr;
-    }
-    header .header-icon-container {
-        position: fixed;
-        justify-content: space-evenly;
-        width: 100%;
-        height: 100px;
-        display: flex;
-        align-items: center;
-        background-color: #00334c;
-    }
-    header .header-icon-container .icons {
-        width: 1000px;
-        height: auto;
-        display: flex;
-        justify-items: flex-end;
-        align-items: center;
-        justify-content: space-between;
-        justify-self: end;
-    }
-    header .header-icon-container .icons .icon {
-        width: 80px;
-        height: auto;
-    }
-    nav {
-        margin-top: 100px;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        height: 180px;
-        background-color: #272727;
-    }
     .comentario {
         padding: 0;
         margin: 0;

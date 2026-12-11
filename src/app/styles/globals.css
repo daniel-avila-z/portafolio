@@ -1,5 +1,17 @@
 /* @import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&family=Roboto+Slab:wght@400;700&family=Roboto:wght@400;500;700;900&display=swap'); */
 
+html{
+    scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+    html{
+        scroll-behavior: auto;
+    }
+}
+/* Evita que la barra fija tape el título al navegar con anclas */
+section[id]{
+    scroll-margin-top: 4.5rem;
+}
 body{
     font-family: 'Roboto Mono', monospace;
     margin: 0;
@@ -21,39 +33,6 @@ a{
     } */
 }
 @media (min-width:3840px) {
-    main{
-        margin-top: 140px;
-    }
-    .profile-main-name {
-        background: #00334c;
-        text-align: center;
-        padding: 40px;
-    }
-    .profile-main-name h1 {
-        color: #fff;
-        margin: 0;
-        font-size: 90px;
-    }
-    .profile-main-name span {
-        text-shadow: 3px 1px 0 #03a5ff;
-        font-size: 6rem;
-        color: #fff;
-    }
-    .profile-main-container {
-        padding: 60px;
-        background: linear-gradient(0deg,#00334c,#00334c);
-        margin-bottom: 0;
-    }
-    .profile-main-container img {
-        width: 30%;
-        height: auto;
-        object-fit: cover;
-        margin-right: 60px;
-        border-radius: 30px;
-    }
-    .yo-h2 {
-        font-size: 56px;
-    }
     .profile-main-projects h2 {
         margin-top: 0;
         padding-bottom: 10px;

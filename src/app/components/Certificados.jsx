@@ -9,7 +9,7 @@ import Image from 'next/image'
 export function Certificados () {
   return (
     <>
-      <section className='profile-main-certificados'>
+      <section id='certificados' className='profile-main-certificados'>
         <div className='grid-container'>
           <div>
             {/* Cambiar el gif */}

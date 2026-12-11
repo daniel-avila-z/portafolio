@@ -10,7 +10,7 @@ import Image from 'next/image'
 export default function Projects () {
   return (
     <>
-      <section className='profile-main-projects'>
+      <section id='proyectos' className='profile-main-projects'>
         <div className='grid-container'>
           <div className='profile-main-gif'>
             <h2>Proyectos
