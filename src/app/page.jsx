@@ -4,6 +4,7 @@ import Projects from './components/Projects'
 // import Contact from '../components/Contact'
 // import { Footer } from './components/Footer'
 import { Certificados } from './components/Certificados'
+import { Footer } from './components/Footer'
 // globals.css ya se importa en layout.jsx
 // import YoBento from './components/YoBento'
 // import { Suspense } from 'react'
@@ -20,6 +21,7 @@ export default function Home ({ children }) {
         <Certificados />
         {children}
       </main>
+      <Footer />
 
     </>
   )
