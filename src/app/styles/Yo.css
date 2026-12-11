@@ -45,6 +45,9 @@
     margin-right: 30px;
     border-radius: 10px; */
 }
+.profile-foto-loading{
+    opacity: 0;
+}
 .profile-main-container .profile-container{
     display: grid;
     grid-template-columns: 0.9fr 2fr;

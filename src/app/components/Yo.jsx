@@ -1,6 +1,6 @@
 /* eslint-disable react/jsx-no-undef */
 'use client'
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import '../styles/Yo.css'
 // import '../styles/YoBento.css'
 import FotoYo from '../../../public/assets/img/yo2webp.webp'
@@ -9,6 +9,13 @@ import Loader from '../loading'
 
 export default function Yo () {
   const [isLoading, setIsLoading] = useState(true)
+  const imgRef = useRef(null)
+
+  useEffect(() => {
+    if (imgRef.current && imgRef.current.complete && imgRef.current.naturalWidth > 0) {
+      setIsLoading(false)
+    }
+  }, [])
   // const cargado = () => {
   //   return setIsLoading(false)
   // }
@@ -21,7 +28,7 @@ export default function Yo () {
         <div className='grid-container  profile-container'>
           <div className='profile-foto-container'>
             {isLoading && <Loader />}
-            <Image onLoad={() => setIsLoading(false)} placeholder='blur' loading='lazy' src={FotoYo} alt='mi-foto' />
+            <Image ref={imgRef} className={isLoading ? 'profile-foto-loading' : ''} onLoad={() => setIsLoading(false)} placeholder='blur' loading='lazy' src={FotoYo} alt='mi-foto' />
             <p className='profile-foto-info'>22 años</p>
           </div>
           <div className='profile-main-text'>
