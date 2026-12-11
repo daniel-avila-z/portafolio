@@ -26,6 +26,7 @@
 .profile-foto-info{
     text-align: center;
     color: #fff;
+    font-weight: bold;
     padding: 10px 0px 5px 0px;
     margin: -10px 0px 0px 0px;
     background: #00334c;
@@ -101,7 +102,7 @@
     .yo-h2 {
         font-size: 18px;
     }
-    .profile-main-projects h3 {
+    .profile-main-projects h2 {
         font-size: 1.5rem;
     }
     .titulo-project {
@@ -123,7 +124,7 @@
         justify-content: space-evenly;
         flex-wrap: nowrap;
     }
-    .profile-main-certificados h3 {
+    .profile-main-certificados h2 {
         font-size: 1.5rem;
     }
     header .header-icon-container .icons .icon {

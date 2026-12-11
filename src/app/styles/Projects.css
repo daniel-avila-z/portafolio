@@ -1,4 +1,4 @@
-.profile-main-projects h3{
+.profile-main-projects h2{
     margin-top: 0px;
     padding-bottom: 5px;
     /* text-align: center; */
@@ -14,7 +14,7 @@
     padding-top: 2px;
     margin-bottom: 4px;
 }
-.profile-main-projects .grid-container div h3 span .profile-main-gif {
+.profile-main-projects .grid-container div h2 span .profile-main-gif {
     width: 90px;
     height: 90px;
 }
@@ -27,7 +27,9 @@
 .comentario{
     padding: 0px;
     margin: 0px;
-    color: rgb(0 0 0 / 43%);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #dce8f5;
 }
 .projects-main-container {
     padding: 0% 1% 1%;
@@ -136,7 +138,7 @@
         text-align: center;
         padding: 0px;
         margin: 0px;
-        color: rgb(0 0 0 / 43%);
+        color: #dce8f5;
     }
     /* Perfil */
     .projects-main-container {
@@ -177,7 +179,7 @@
     }
 }
 @media (min-width:2560px) {
-.profile-main-projects h3{
+.profile-main-projects h2{
     margin-top: 0px;
     padding-bottom: 5px;
     /* text-align: center; */
@@ -193,7 +195,7 @@
     padding-top: 2px;
     margin-bottom: 4px;
 }
-.profile-main-projects .grid-container div h3 span .profile-main-gif {
+.profile-main-projects .grid-container div h2 span .profile-main-gif {
     width: 90px;
     height: 90px;
 }
@@ -206,7 +208,7 @@
 .comentario{
     padding: 0px;
     margin: 0px;
-    color: rgb(0 0 0 / 43%);
+    color: #dce8f5;
 }
 .projects-main-container {
     padding: 0% 1% 1%;
@@ -273,7 +275,7 @@
 }
 }
 @media (min-width:3840px) {
-    .profile-main-projects h3{
+    .profile-main-projects h2{
         margin-top: 0px;
         padding-bottom: 5px;
         /* text-align: center; */
@@ -289,7 +291,7 @@
         padding-top: 2px;
         margin-bottom: 4px;
 }
-.profile-main-projects .grid-container div h3 span .profile-main-gif {
+.profile-main-projects .grid-container div h2 span .profile-main-gif {
     width: 200px;
     height: 200px;
 }
@@ -302,7 +304,7 @@
 .comentario{
     padding: 0px;
     margin: 0px;
-    color: rgb(0 0 0 / 43%);
+    color: #dce8f5;
 }
 .projects-main-container {
     padding: 0% 1% 1%;
@@ -370,7 +372,7 @@
 }
 }
 @media (max-width: 321px) {
-    .profile-main-projects h3 {
+    .profile-main-projects h2 {
         font-size: 1.5rem;
     }
     .titulo-project {

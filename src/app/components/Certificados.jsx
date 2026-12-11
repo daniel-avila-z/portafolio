@@ -13,7 +13,7 @@ export function Certificados () {
         <div className='grid-container'>
           <div>
             {/* Cambiar el gif */}
-            <h3>🎓Certificados📜</h3>
+            <h2>🎓Certificados📜</h2>
           </div>
           <div className='certificados-main-container'>
             <article className='certificados-container'>

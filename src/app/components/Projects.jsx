@@ -13,14 +13,14 @@ export default function Projects () {
       <section className='profile-main-projects'>
         <div className='grid-container'>
           <div className='profile-main-gif'>
-            <h3>Proyectos
+            <h2>Proyectos
               {/* <span>
                 <Image className='profile-main-gif' src={DevGif} alt='gif' />
               </span> */}
-            </h3>
+            </h2>
           </div>
           <div className='comentario-container'>
-            <h2 className='comentario'>//Cada vez que puedo los mejoro en código y visualmente😅</h2>
+            <p className='comentario'>//Cada vez que puedo los mejoro en código y visualmente😅</p>
           </div>
           <div className='projects-main-container'>
             <article className='project-container'>
@@ -28,7 +28,7 @@ export default function Projects () {
                 <Image placeholder='blur' loading='lazy' src={FakestoreApi} alt='fakeStore' />
               </picture>
               <div className='text-project-container'>
-                <h4 className='titulo-project'>Fake Store</h4>
+                <h3 className='titulo-project'>Fake Store</h3>
                 <div className='text-project'>
                   <span className='hechoCon'> React </span><span className='hechoCon'> NPM </span><span className='hechoCon'> Webpack </span><span className='hechoCon'> JS </span><span className='hechoCon'> HTML </span><span className='hechoCon'> CSS </span>
                 </div>
@@ -44,7 +44,7 @@ export default function Projects () {
                 <Image placeholder='blur' loading='lazy' src={NextjsPractice} alt='Practica de NextJS 13 con MiduDev' />
               </div>
               <div className='text-project-container'>
-                <h4 className='titulo-project'>Práctica de NextJS 13</h4>
+                <h3 className='titulo-project'>Práctica de NextJS 13</h3>
                 <div className='text-project'>
                   <span className='hechoCon'> NextJS 13 </span><span className='hechoCon'> React </span><span className='hechoCon'> NPM </span><span className='hechoCon'> Webpack </span><span className='hechoCon'> JS </span><span className='hechoCon'> HTML </span><span className='hechoCon'> CSS </span>
                 </div>
@@ -60,7 +60,7 @@ export default function Projects () {
                 <Image placeholder='blur' loading='lazy' src={RickMorty} alt='Rick & Morty API' />
               </div>
               <div className='text-project-container'>
-                <h4 className='titulo-project'>Rick & Morty API</h4>
+                <h3 className='titulo-project'>Rick & Morty API</h3>
                 <div className='text-project'>
                   <span className='hechoCon'> JS </span><span className='hechoCon'> HTML </span><span className='hechoCon'> JS </span><span className='hechoCon'> Tailwind CSS </span><span className='hechoCon'> CSS </span>
                 </div>
@@ -76,7 +76,7 @@ export default function Projects () {
                 <Image placeholder='blur' loading='lazy' src={TodoApp} alt='Todo App' />
               </div>
               <div className='text-project-container'>
-                <h4 className='titulo-project'>Todo App</h4>
+                <h3 className='titulo-project'>Todo App</h3>
                 <div className='text-project'>
                   <span className='hechoCon'> React </span><span className='hechoCon'> NPM </span><span className='hechoCon'> Webpack </span><span className='hechoCon'> JS </span><span className='hechoCon'> HTML </span><span className='hechoCon'> CSS </span>
                 </div>

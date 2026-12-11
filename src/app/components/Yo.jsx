@@ -22,7 +22,7 @@ export default function Yo () {
           <div className='profile-foto-container'>
             {isLoading && <Loader />}
             <Image onLoad={() => setIsLoading()} placeholder='blur' loading='lazy' src={FotoYo} alt='mi-foto' />
-            <h4 className='profile-foto-info'>22 años</h4>
+            <p className='profile-foto-info'>22 años</p>
           </div>
           <div className='profile-main-text'>
             <h2 className='yo-h2'>Tengo conocimientos en el lado del frontend, así como tecnologías como <span className='resaltado'>React</span>, <span className='resaltado'>NextJS</span>  y <span className='resaltado'>Tailwind</span>. He completado cursos y tutoriales, los cuales me animan a seguir desarrollando.</h2>

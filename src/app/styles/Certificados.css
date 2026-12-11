@@ -1,4 +1,4 @@
-.profile-main-certificados h3{
+.profile-main-certificados h2{
     margin-bottom: 1%;
     margin-top: 0px;
     border-bottom: 1px solid rgb(0 0 0);
@@ -15,7 +15,7 @@
     font-size: 2rem;
     padding: 10px 0px 10px 0px;
 }
-.profile-main-certificados .grid-container div h3 span .profile-main-gif {
+.profile-main-certificados .grid-container div h2 span .profile-main-gif {
     width: 90px;
     height: 90px;
 }
@@ -104,7 +104,7 @@
     }
 }
 @media (max-width: 321px) {
-    .profile-main-certificados h3 {
+    .profile-main-certificados h2 {
         font-size: 1.5rem;
     }
 }
